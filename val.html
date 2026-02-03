@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine?</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: pink;
+    }
+    #container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+    button {
+        padding: 15px 25px;
+        font-size: 18px;
+        cursor: pointer;
+        position: absolute;
+    }
+    #yes {
+        background: red;
+        color: white;
+        left: 48%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+    #no {
+        background: white;
+        border: 2px solid red;
+        left: 53%;
+        top: 46%;
+    }
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? </h1>
+
+<div id="container">
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 💔</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const container = document.getElementById("container");
+
+    noBtn.addEventListener("mouseenter", () => {
+        const maxX = container.clientWidth - noBtn.clientWidth;
+        const maxY = container.clientHeight - noBtn.clientHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+    });
+
+    document.getElementById("yes").onclick = () => {
+        alert("Yayy! I knew it 😎");
+    };
+</script>
+
+</body>
+</html>
